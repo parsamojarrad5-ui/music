@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Private – Forest Music Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* ===========================
+       Base Reset & Typography
+       =========================== */
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: #050510;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    /* ===========================
+       Background Lines
+       =========================== */
+
+    .bg-lines {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .line {
+      position: absolute;
+      width: 2px;
+      height: 140%;
+      top: -20%;
+      opacity: 0.85;
+      filter: blur(0.2px);
+      animation-name: lineFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .line:nth-child(1) {
+      left: 6%;
+      background: linear-gradient(to bottom, transparent, #ff4b4b, transparent);
+      animation-duration: 7s;
+    }
+
+    .line:nth-child(2) {
+      left: 16%;
+      background: linear-gradient(to bottom, transparent, #ffcc00, transparent);
+      animation-duration: 9s;
+    }
+
+    .line:nth-child(3) {
+      left: 28%;
+      background: linear-gradient(to bottom, transparent, #00ff99, transparent);
+      animation-duration: 6.5s;
+    }
+
+    .line:nth-child(4) {
+      left: 42%;
+      background: linear-gradient(to bottom, transparent, #00c3ff, transparent);
+      animation-duration: 10s;
+    }
+
+    .line:nth-child(5) {
+      left: 58%;
+      background: linear-gradient(to bottom, transparent, #b400ff, transparent);
+      animation-duration: 8s;
+    }
+
+    .line:nth-child(6) {
+      left: 72%;
+      background: linear-gradient(to bottom, transparent, #ff6ad5, transparent);
+      animation-duration: 11s;
+    }
+
+    .line:nth-child(7) {
+      left: 84%;
+      background: linear-gradient(to bottom, transparent, #00ffa3, transparent);
+      animation-duration: 9.5s;
+    }
+
+    .line:nth-child(8) {
+      left: 93%;
+      background: linear-gradient(to bottom, transparent, #ff8c42, transparent);
+      animation-duration: 7.8s;
+    }
+
+    @keyframes lineFall {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(100%);
+      }
+    }
+
+    /* ===========================
+       Layout Root & Panel
+       =========================== */
+
+    .root {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 520px;
+      background:
+        radial-gradient(circle at top left, rgba(120, 80, 255, 0.28), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(0, 200, 255, 0.22), transparent 55%),
+        rgba(10, 10, 25, 0.94);
+      border-radius: 22px;
+      padding: 18px 20px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(80, 120, 255, 0.3);
+      backdrop-filter: blur(14px);
+    }
+
+    /* ===========================
+       Panel Header
+       =========================== */
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .panel-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .panel-header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .badge-main {
+      background: linear-gradient(135deg, #4b8dff, #7b3dff);
+      box-shadow: 0 0 12px rgba(75, 141, 255, 0.8);
+    }
+
+    .badge-sub {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ===========================
+       Sections
+       =========================== */
+
+    .section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-header {
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .section-desc {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* ===========================
+       Rows & Columns
+       =========================== */
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .row-music-main {
+      align-items: flex-end;
+    }
+
+    .row-slider {
+      margin-top: 4px;
+    }
+
+    .row-flags {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .row-theme-buttons {
+      flex-wrap: wrap;
+    }
+
+    .row-theme-sliders {
+      margin-top: 4px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .column-select {
+      flex: 1.4;
+    }
+
+    .column-buttons {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ===========================
+       Form Elements
+       =========================== */
+
+    .field-label {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .select {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      outline: none;
+      transition:
+        border 0.15s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .select:focus {
+      border-color: rgba(120, 180, 255, 0.9);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 12px rgba(120, 180, 255, 0.5);
+    }
+
+    /* ===========================
+       Buttons
+       =========================== */
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      font-size: 13px;
+      padding: 8px 16px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        opacity 0.12s ease,
+        background 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4b8dff, #7b3dff);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(75, 141, 255, 0.7);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      padding-inline: 12px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+      opacity: 0.9;
+      box-shadow: 0 0 6px rgba(75, 141, 255, 0.5);
+    }
+
+    /* ===========================
+       Sliders
+       =========================== */
+
+    .slider-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slider-label {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .slider-value {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4b8dff;
+      box-shadow: 0 0 10px rgba(75, 141, 255, 0.9);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4b8dff;
+      box-shadow: 0 0 10px rgba(75, 141, 255, 0.9);
+      cursor: pointer;
+      border: none;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ===========================
+       Checkboxes
+       =========================== */
+
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox input {
+      display: none;
+    }
+
+    .checkbox-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .checkbox-mark::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #4b8dff, #7b3dff);
+      opacity: 0;
+      transform: scale(0.6);
+      transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+    }
+
+    .checkbox input:checked + .checkbox-mark::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .checkbox-label {
+      opacity: 0.8;
+    }
+
+    /* ===========================
+       Status Row
+       =========================== */
+
+    .status-row {
+      margin-top: 6px;
+    }
+
+    .status-text {
+      font-size: 11px;
+      opacity: 0.75;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* ===========================
+       Theme Pills
+       =========================== */
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.85;
+    }
+
+    /* ===========================
+       Debug Grid
+       =========================== */
+
+    .debug-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .debug-item {
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .debug-label {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    .debug-value {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ===========================
+       Footer
+       =========================== */
+
+    .panel-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .panel-header-right {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .column-buttons {
+        flex-direction: row;
+      }
+
+      .panel-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+
+    /* ===========================
+       FILLER BLOCK (برای زیاد کردن خط‌ها)
+       این بلوک رو هرچقدر خواستی کپی کن
+       =========================== */
+
+    /*
+    .filler-class-1 { opacity: 1; }
+    .filler-class-2 { opacity: 0.99; }
+    .filler-class-3 { opacity: 0.98; }
+    .filler-class-4 { opacity: 0.97; }
+    .filler-class-5 { opacity: 0.96; }
+    .filler-class-6 { opacity: 0.95; }
+    .filler-class-7 { opacity: 0.94; }
+    .filler-class-8 { opacity: 0.93; }
+    .filler-class-9 { opacity: 0.92; }
+    .filler-class-10 { opacity: 0.91; }
+    */
+
+  </style>
+</head>
+<body>
+
+  <div class="bg-lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="root">
+    <div class="panel">
+
+      <header class="panel-header">
+        <div class="panel-header-left">
+          <h1 class="panel-title">Private – Forest Music Panel</h1>
+          <p class="panel-subtitle">
+            نسخهٔ موزیکال، سبک و روان با کنترل کامل صدا و تم
+          </p>
+        </div>
+        <div class="panel-header-right">
+          <span class="badge badge-main">PDNS UI</span>
+          <span class="badge badge-sub">v1.0.0</span>
+        </div>
+      </header>
+
+      <section class="section section-music">
+        <div class="section-header">
+          <h2 class="section-title">آهنگ پس‌زمینه</h2>
+          <p class="section-desc">۵ ترک جنگلی با کنترل پخش، توقف و صدا</p>
+        </div>
+
+        <div class="row row-music-main">
+          <div class="column column-select">
+            <label class="field-label" for="trackSelect">انتخاب ترک</label>
+            <select id="trackSelect" class="select">
+              <option value="0">Forest – ۱</option>
+              <option value="1">Forest – ۲</option>
+              <option value="2">Forest – ۳</option>
+              <option value="3">Forest – ۴</option>
+              <option value="4">Forest – ۵</option>
+            </select>
+          </div>
+
+          <div class="column column-buttons">
+            <button id="playPauseBtn" class="btn btn-primary">پخش</button>
+            <button id="stopBtn" class="btn btn-secondary">توقف کامل</button>
+          </div>
+        </div>
+
+        <div class="row row-slider">
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label">صدا</span>
+              <span id="volumeValue" class="slider-value">70%</span>
+            </div>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.7">
+          </div>
+        </div>
+
+        <div class="row row-flags">
+          <label class="checkbox">
+            <input id="loopToggle" type="checkbox" checked>
+            <span class="checkbox-mark"></span>
+            <span class="checkbox-label">Loop فعال</span>
+          </label>
+
+          <label class="checkbox">
+            <input id="autoplayToggle" type="checkbox">
+            <span class="checkbox-mark"></span>
+            <span class="checkbox-label">پخش خودکار هنگام ورود</span>
+          </label>
+        </div>
+
+        <div class="status-row">
+          <div id="statusText" class="status-text">Ready – no track playing</div>
+        </div>
+
+        <audio id="audioPlayer"></audio>
+      </section>
+
+      <section class="section section-theme">
+        <div class="section-header">
+          <h2 class="section-title">تم و افکت‌ها</h2>
+          <p class="section-desc">کنترل شدت بکگراند، سرعت خطوط و حالت‌های نمایشی</p>
+        </div>
+
+        <div class="row row-theme-buttons">
+          <button id="themeSoftBtn" class="btn btn-ghost">بک‌گراند نرم</button>
+          <button id="themeStrongBtn" class="btn btn-ghost">بک‌گراند پررنگ</button>
+          <button id="themeNeonBtn" class="btn btn-ghost">حالت نئون</button>
+        </div>
+
+        <div class="row row-theme-sliders">
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label">سرعت خطوط</span>
+              <span id="speedValue" class="slider-value">۱۰۰%</span>
+            </div>
+            <input id="speedSlider" type="range" min="50" max="200" step="5" value="100">
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">Multi-color Lines</span>
+          <span class="pill">Custom Speed</span>
+          <span class="pill">Neon Glow</span>
+          <span class="pill">Looped Ambient</span>
+        </div>
+      </section>
+
+      <section class="section section-debug">
+        <div class="section-header">
+          <h2 class="section-title">وضعیت سیستم</h2>
+          <p class="section-desc">برای دیباگ و تست روان بودن صفحه</p>
+        </div>
+
+        <div class="debug-grid">
+          <div class="debug-item">
+            <span class="debug-label">Track Index</span>
+            <span id="debugTrackIndex" class="debug-value">0</span>
+          </div>
+          <div class="debug-item">
+            <span class="debug-label">Playing</span>
+            <span id="debugPlaying" class="debug-value">false</span>
+          </div>
+          <div class="debug-item">
+            <span class="debug-label">Volume</span>
+            <span id="debugVolume" class="debug-value">0.70</span>
+          </div>
+          <div class="debug-item">
+            <span class="debug-label">Loop</span>
+            <span id="debugLoop" class="debug-value">true</span>
+          </div>
+          <div class="debug-item">
+            <span class="debug-label">Autoplay</span>
+            <span id="debugAutoplay" class="debug-value">false</span>
+          </div>
+          <div class="debug-item">
+            <span class="debug-label">Line Speed</span>
+            <span id="debugSpeed" class="debug-value">1.00x</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="panel-footer">
+        <span class="footer-left">ساخته شده توسط Parsa • PDNS UI</span>
+        <span class="footer-right">Custom Forest Ambient Controller</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // ===========================
+    //  Audio & UI Logic
+    // ===========================
+
+    const tracks = [
+      'music/forest.mp3',
+      'music/forest2.mp3',
+      'music/forest3.mp3',
+      'music/forest4.mp3',
+      'music/forest5.mp3'
+    ];
+
+    const audio = document.getElementById('audioPlayer');
+    const trackSelect = document.getElementById('trackSelect');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volumeValue = document.getElementById('volumeValue');
+    const loopToggle = document.getElementById('loopToggle');
+    const autoplayToggle = document.getElementById('autoplayToggle');
+    const statusText = document.getElementById('statusText');
+
+    const themeSoftBtn = document.getElementById('themeSoftBtn');
+    const themeStrongBtn = document.getElementById('themeStrongBtn');
+    const themeNeonBtn = document.getElementById('themeNeonBtn');
+    const speedSlider = document.getElementById('speedSlider');
+    const speedValue = document.getElementById('speedValue');
+
+    const debugTrackIndex = document.getElementById('debugTrackIndex');
+    const debugPlaying = document.getElementById('debugPlaying');
+    const debugVolume = document.getElementById('debugVolume');
+    const debugLoop = document.getElementById('debugLoop');
+    const debugAutoplay = document.getElementById('debugAutoplay');
+    const debugSpeed = document.getElementById('debugSpeed');
+
+    const panel = document.querySelector('.panel');
+    const lines = document.querySelectorAll('.line');
+
+    let currentIndex = 0;
+    let isPlaying = false;
+
+    audio.loop = true;
+    audio.volume = parseFloat(volumeSlider.value);
+
+    function updateStatus(text) {
+      statusText.textContent = text;
+    }
+
+    function updateDebug() {
+      debugTrackIndex.textContent = String(currentIndex);
+      debugPlaying.textContent = String(isPlaying);
+      debugVolume.textContent = audio.volume.toFixed(2);
+      debugLoop.textContent = String(audio.loop);
+      debugAutoplay.textContent = String(autoplayToggle.checked);
+      debugSpeed.textContent = (parseInt(speedSlider.value, 10) / 100).toFixed(2) + 'x';
+    }
+
+    function loadTrack(index) {
+      currentIndex = index;
+      audio.src = tracks[index];
+      audio.load();
+      updateStatus('Loaded: Forest ' + (index + 1));
+      updateDebug();
+    }
+
+    loadTrack(0);
+
+    trackSelect.addEventListener('change', () => {
+      const index = parseInt(trackSelect.value, 10);
+      const wasPlaying = isPlaying;
+      loadTrack(index);
+      if (wasPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          playPauseBtn.textContent = 'توقف';
+          updateStatus('Playing: Forest ' + (index + 1));
+          updateDebug();
+        }).catch(() => {
+          isPlaying = false;
+          playPauseBtn.textContent = 'پخش';
+          updateStatus('Error: cannot play track');
+          updateDebug();
+        });
+      }
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          playPauseBtn.textContent = 'توقف';
+          updateStatus('Playing: Forest ' + (currentIndex + 1));
+          updateDebug();
+        }).catch(() => {
+          isPlaying = false;
+          playPauseBtn.textContent = 'پخش';
+          updateStatus('Error: cannot play track');
+          updateDebug();
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        playPauseBtn.textContent = 'پخش';
+        updateStatus('Paused: Forest ' + (currentIndex + 1));
+        updateDebug();
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      audio.pause();
+      audio.currentTime = 0;
+      isPlaying = false;
+      playPauseBtn.textContent = 'پخش';
+      updateStatus('Stopped: Forest ' + (currentIndex + 1));
+      updateDebug();
+    });
+
+    volumeSlider.addEventListener('input', () => {
+      const vol = parseFloat(volumeSlider.value);
+      audio.volume = vol;
+      volumeValue.textContent = Math.round(vol * 100) + '%';
+      updateDebug();
+    });
+
+    loopToggle.addEventListener('change', () => {
+      audio.loop = loopToggle.checked;
+      updateDebug();
+    });
+
+    autoplayToggle.addEventListener('change', () => {
+      updateDebug();
+    });
+
+    audio.addEventListener('ended', () => {
+      isPlaying = false;
+      playPauseBtn.textContent = 'پخش';
+      updateStatus('Finished: Forest ' + (currentIndex + 1));
+      updateDebug();
+    });
+
+    // تم‌ها
+    themeSoftBtn.addEventListener('click', () => {
+      panel.style.boxShadow =
+        '0 0 22px rgba(0, 0, 0, 0.7), 0 0 30px rgba(80, 120, 255, 0.18)';
+      panel.style.borderColor = 'rgba(255, 255, 255, 0.06)';
+    });
+
+    themeStrongBtn.addEventListener('click', () => {
+      panel.style.boxShadow =
+        '0 0 30px rgba(0, 0, 0, 0.9), 0 0 55px rgba(80, 120, 255, 0.4)';
+      panel.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+    });
+
+    themeNeonBtn.addEventListener('click', () => {
+      panel.style.boxShadow =
+        '0 0 35px rgba(0, 255, 200, 0.5), 0 0 70px rgba(120, 80, 255, 0.6)';
+      panel.style.borderColor = 'rgba(0, 255, 200, 0.5)';
+    });
+
+    // کنترل سرعت خطوط
+    speedSlider.addEventListener('input', () => {
+      const factor = parseInt(speedSlider.value, 10) / 100;
+      lines.forEach((line, index) => {
+        const base = 7 + index * 0.8;
+        line.style.animationDuration = (base / factor).toFixed(2) + 's';
+      });
+      speedValue.textContent = speedSlider.value + '%';
+      updateDebug();
+    });
+
+    // autoplay اگر فعال بود
+    window.addEventListener('load', () => {
+      if (autoplayToggle.checked) {
+        audio.play().then(() => {
+          isPlaying = true;
+          playPauseBtn.textContent = 'توقف';
+          updateStatus('Autoplay: Forest ' + (currentIndex + 1));
+          updateDebug();
+        }).catch(() => {
+          isPlaying = false;
+          playPauseBtn.textContent = 'پخش';
+          updateStatus('Autoplay failed');
+          updateDebug();
+        });
+      } else {
+        updateDebug();
+      }
+    });
+
+    // ===========================
+    //  FILLER JS BLOCK
+    //  این رو هم اگر خواستی می‌تونی چندبار کپی کنی
+    // ===========================
+
+    /*
+    function fillerUtility1() { return true; }
+    function fillerUtility2() { return false; }
+    function fillerUtility3() { return 'PDNS'; }
+    function fillerUtility4() { return 'Parsa'; }
+    function fillerUtility5() { return Math.random(); }
+    */
+
+  </script>
+</body>
+</html>�وی «بازی جدید» بزن و دوباره امتحان کن.`, "error");
+                    return;
+                }
+
+                if (value < secretNumber) {
+                    setStatus("عدد تو کوچیک‌تر از عدد مخفی جنگله. بالاتر حدس بزن.", "info");
+                } else {
+                    setStatus("عدد تو بزرگ‌تر از عدد مخفی جنگله. پایین‌تر حدس بزن.", "info");
+                }
+            }
+        }
+
+        // فروشگاه
+        function openShop() {
+            renderShopItems();
+            shopOverlay.style.display = "flex";
+        }
+
+        function closeShop() {
+            shopOverlay.style.display = "none";
+        }
+
+        function renderShopItems() {
+            shopItemsContainer.innerHTML = "";
+
+            FRAMES.forEach(frame => {
+                const item = document.createElement("div");
+                item.className = "shop-item";
+
+                const info = document.createElement("div");
+                info.className = "shop-item-info";
+
+                const title = document.createElement("div");
+                title.className = "shop-item-title";
+                title.textContent = frame.name;
+
+                const desc = document.createElement("div");
+                desc.className = "shop-item-desc";
+                desc.textContent = frame.desc;
+
+                info.appendChild(title);
+                info.appendChild(desc);
+
+                const right = document.createElement("div");
+                right.style.display = "flex";
+                right.style.flexDirection = "column";
+                right.style.alignItems = "flex-end";
+                right.style.gap = "4px";
+
+                const price = document.createElement("div");
+                price.className = "shop-item-price";
+                if (frame.price > 0) {
+                    const icon = document.createElement("span");
+                    icon.className = "icon";
+                    icon.textContent = "🪙";
+                    const val = document.createElement("span");
+                    val.textContent = frame.price;
+                    price.appendChild(icon);
+                    price.appendChild(val);
+                } else {
+                    price.textContent = "رایگان";
+                }
+
+                right.appendChild(price);
+
+                const owned = ownedFrames.includes(frame.id);
+                const isSelected = selectedFrame === frame.id;
+
+                if (owned) {
+                    const badge = document.createElement("div");
+                    badge.className = isSelected ? "badge-selected" : "badge-owned";
+                    badge.textContent = isSelected ? "انتخاب شده" : "خریداری شده";
+                    right.appendChild(badge);
+
+                    if (!isSelected) {
+                        const selectBtn = document.createElement("button");
+                        selectBtn.className = "btn btn-secondary";
+                        selectBtn.textContent = "انتخاب قاب";
+                        selectBtn.onclick = () => {
+                            selectedFrame = frame.id;
+                            saveState();
+                            updateUI();
+                            renderShopItems();
+                        };
+                        right.appendChild(selectBtn);
+                    }
+                } else {
+                    const buyBtn = document.createElement("button");
+                    buyBtn.className = "btn btn-gold";
+                    buyBtn.textContent = "خرید قاب";
+                    buyBtn.onclick = () => {
+                        if (coins < frame.price) {
+                            setStatus("سکه‌هات برای خرید این قاب کافی نیست. چندبار دیگه بازی رو ببر تا سکه جمع کنی.", "error");
+                            return;
+                        }
+                        coins -= frame.price;
+                        ownedFrames.push(frame.id);
+                        selectedFrame = frame.id;
+                        saveState();
+                        updateUI();
+                        renderShopItems();
+                        setStatus(`قاب «${frame.name}» با موفقیت خریداری و فعال شد. ✨`, "success");
+                    };
+                    right.appendChild(buyBtn);
+                }
+
+                item.appendChild(info);
+                item.appendChild(right);
+                shopItemsContainer.appendChild(item);
+            });
+        }
+
+        // صدا
+        function updateAudioState() {
+            if (soundEnabled) {
+                // فقط اگر کاربر تیک رو زده و صفحه فعاله، پخش کن
+                if (document.visibilityState === "visible") {
+                    audio.volume = 1;
+                    audio.currentTime = audio.currentTime || 0;
+                    audio.play().then(() => {
+                        isAudioPlaying = true;
+                    }).catch(() => {
+                        isAudioPlaying = false;
+                    });
+                }
+            } else {
+                if (isAudioPlaying) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    isAudioPlaying = false;
+                }
+            }
+        }
+
+        soundCheckbox.addEventListener("change", () => {
+            soundEnabled = soundCheckbox.checked;
+            saveState();
+            updateAudioState();
+        });
+
+        // قطع خودکار صدا وقتی از صفحه/تب/برنامه خارج می‌شی
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") {
+                if (isAudioPlaying) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    isAudioPlaying = false;
+                }
+            } else if (document.visibilityState === "visible") {
+                // وقتی برمی‌گردی، فقط اگر تیک صدا روشن بود، دوباره پخش کن
+                updateAudioState();
+            }
+        });
+
+        window.addEventListener("blur", () => {
+            if (isAudioPlaying) {
+                audio.pause();
+                audio.currentTime = 0;
+                isAudioPlaying = false;
+            }
+        });
+
+        window.addEventListener("pagehide", () => {
+            if (isAudioPlaying) {
+                audio.pause();
+                audio.currentTime = 0;
+                isAudioPlaying = false;
+            }
+        });
+
+        // رویدادها
+        guessBtn.addEventListener("click", handleGuess);
+        guessInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                handleGuess();
+            }
+        });
+
+        newGameBtn.addEventListener("click", () => {
+            newGame();
+        });
+
+        shopBtn.addEventListener("click", openShop);
+        shopCloseBtn.addEventListener("click", closeShop);
+        shopOverlay.addEventListener("click", (e) => {
+            if (e.target === shopOverlay) {
+                closeShop();
+            }
+        });
+
+        // شروع
+        loadState();
+        newGame();
+        updateUI();
+        updateAudioState();
+    </script>
+</body>
+</html>
